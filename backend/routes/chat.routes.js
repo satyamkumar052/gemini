@@ -78,9 +78,9 @@ router.post("/chat", optionalAuth, async (req, res) => {
   }
 
   const isGuest = !req.user;
-  const maxLimit = isGuest ? 5 : 10;
+  const maxLimit = isGuest ? 10 : 20;
 
-  const lockedModels = ["gemini-4-argon", "gemini-nano-banana-2.1", "gemini-3.8-flash"];
+  const lockedModels = ["gemini-nano-banana-2.1", "gemini-3.8-flash"];
   if (lockedModels.includes(model) && isGuest) {
     return res.status(403).json({ message: "This model is only available for signed-in users. Please sign in." });
   }
@@ -109,9 +109,9 @@ router.post("/chat", optionalAuth, async (req, res) => {
       const currentPrompts = thread.prompts || thread.messages.filter(m => m.role === "user").length;
       if (currentPrompts >= maxLimit) {
         if(isGuest) {
-          return res.status(403).json({ message: "Guest limit reached for this chat (maximum 5 prompts). Please sign in to continue." });
+          return res.status(403).json({ message: `Guest limit reached for this chat (maximum ${maxLimit} prompts). Please sign in to continue.` });
         } else {
-          return res.status(403).json({ message: "Prompt limit reached for this chat (maximum 10 prompts). Please start a new chat." });
+          return res.status(403).json({ message: `Prompt limit reached for this chat (maximum ${maxLimit} prompts). Please start a new chat.` });
         }
       }
       

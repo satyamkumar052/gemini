@@ -52,25 +52,26 @@ function ChatWindow() {
         return () => { cancelled = true; };
     }, []);
 
-    const maxPrompts = user ? 10 : 5;
+    const maxPrompts = user ? 20 : 10;
+
+    const DEFAULT_MODEL_ID = "gemini-3.1-pro-preview";
 
     const MODELS = [
-        { id: "gemini-4-argon", label: "Gemini 4 Argon", badge: "Pro", lockedForGuests: true },
-        { id: "gemini-2.5-flash", label: "Gemini 2.5 Flash", badge: "Stable" },
         { id: "gemini-3.1-pro-preview", label: "Gemini 3.1 Pro Preview", badge: "Thinking" },
-        { id: "gemini-1.5-flash", label: "Gemini 1.5 Flash", badge: "Fast" },
+        { id: "gemini-4-argon", label: "Gemini 4 Argon", badge: "Pro" },
+        { id: "gemini-4-neon", label: "Gemini 4 Neon", badge: "Fast" },
         { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash", badge: "Preview", lockedForGuests: true },
         { id: "gemini-nano-banana-2.1", label: "Gemini Nano Banana 2.1", badge: "Nano", lockedForGuests: true },
     ];
 
-    const [selectedModel, setSelectedModel] = useState(MODELS[1].id);
+    const [selectedModel, setSelectedModel] = useState(DEFAULT_MODEL_ID);
     const [isModalDropDownOpen, setIsModalDropDownOpen] = useState(false);
 
     const selectedModelObj = MODELS.find(m => m.id === selectedModel);
 
     useEffect(() => {
         if (!user && selectedModelObj?.lockedForGuests) {
-            setSelectedModel("gemini-2.5-flash");
+            setSelectedModel(DEFAULT_MODEL_ID);
         }
     }, [user, selectedModel]);
 
@@ -93,9 +94,9 @@ function ChatWindow() {
 
         if (countPrompts >= maxPrompts) {
             if(!user) {
-                toast.error("Guest limit reached (5/5). Please sign in to continue.");
+                toast.error(`Guest limit reached (${maxPrompts}/${maxPrompts}). Please sign in to continue.`);
             } else {
-                toast.error("Prompt limit reached (10/10). Please create a new chat.");
+                toast.error(`Prompt limit reached (${maxPrompts}/${maxPrompts}). Please create a new chat.`);
             }
             return;
         }
@@ -339,7 +340,7 @@ function ChatWindow() {
                         type="text" 
                         placeholder={
                             countPrompts >= maxPrompts 
-                                ? (!user ? "Guest limit reached (5/5). Sign in to continue." : "Limit reached (10/10). Start new chat.")
+                                ? (!user ? `Guest limit reached (${maxPrompts}/${maxPrompts}). Sign in to continue.` : `Limit reached (${maxPrompts}/${maxPrompts}). Start new chat.`)
                                 : "Ask anything or paste image" }
                         disabled={countPrompts >= maxPrompts || loading}
                     />
@@ -365,7 +366,7 @@ function ChatWindow() {
                                                 key={model.id} 
                                                 className={`modelOptionItem ${selectedModel === model.id ? "active" : ""} ${isLocked ? "locked" : ""}`} 
                                                 onClick={() => handleSelectModel(model)}
-                                                title={isLocked ? "Sign in to unlock Gemini 4 Argon" : ""}
+                                                title={isLocked ? `Sign in to unlock ${model.label}` : ""}
                                             >
                                                 <div className="modelOptionInfo">
                                                     <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>

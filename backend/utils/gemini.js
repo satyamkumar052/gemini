@@ -6,7 +6,7 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GENAI_API_KEY,
 });
 
-const getGeminiResponse = async (message, model = "gemini-2.5-flash", image = null) => {
+const getGeminiResponse = async (message, model = "gemini-3.1-pro-preview", image = null) => {
   try {
     // Image generation handler for gemini-nano-banana-2.1
     if (model === "gemini-nano-banana-2.1") {
@@ -116,7 +116,7 @@ const getGeminiResponse = async (message, model = "gemini-2.5-flash", image = nu
       contents = [{ role: "user", parts }];
     }
 
-    let targetModel = model || "gemini-2.5-flash";
+    let targetModel = model || "gemini-3.1-pro-preview";
     let response;
     try {
       response = await ai.models.generateContent({
@@ -124,7 +124,7 @@ const getGeminiResponse = async (message, model = "gemini-2.5-flash", image = nu
         contents: contents,
       });
     } catch (modelErr) {
-      if (targetModel === "gemini-4-argon" || modelErr.message?.toLowerCase().includes("not found")) {
+      if (targetModel === "gemini-4-argon" || targetModel === "gemini-4-neon" || modelErr.message?.toLowerCase().includes("not found")) {
         try {
           response = await ai.models.generateContent({
             model: "gemini-2.5-pro",

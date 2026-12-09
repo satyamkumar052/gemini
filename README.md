@@ -4,6 +4,10 @@ A full-stack AI chat application built with React and Vite on the frontend, and
 Node.js, Express, MongoDB, and the Google Gemini API on the backend. Chat
 threads and their messages are stored in MongoDB.
 
+## Live deployment
+
+- **App:** https://gemini-blue-six.vercel.app/
+
 ## Features
 
 - Chat with Google's Gemini Top Models.
